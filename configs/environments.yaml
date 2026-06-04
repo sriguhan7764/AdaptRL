@@ -1,0 +1,52 @@
+# Environment and task distribution configuration
+
+halfcheetah:
+  env_id: "halfcheetah"
+  task_types:
+    - velocity
+    - direction
+    - cripple
+  # Velocity task parameters
+  target_velocities:
+    - 1.0
+    - 2.0
+    - 3.0
+  # Tasks for meta-training (velocity tasks sampled uniformly from this list)
+  tasks:
+    - type: velocity
+      target_velocity: 1.0
+    - type: velocity
+      target_velocity: 2.0
+    - type: velocity
+      target_velocity: 3.0
+    - type: direction
+      direction: 1
+    - type: direction
+      direction: -1
+    - type: cripple
+      cripple_joint: 0
+    - type: cripple
+      cripple_joint: 3
+
+ant:
+  env_id: "ant"
+  task_types:
+    - velocity
+    - goal
+  target_velocities:
+    - 1.0
+    - 2.0
+    - 3.0
+  tasks:
+    - type: velocity
+      target_velocity: 1.0
+    - type: velocity
+      target_velocity: 2.0
+    - type: velocity
+      target_velocity: 3.0
+    - type: goal
+      goal_radius: 5.0
+      randomize_goal: true
+    - type: goal
+      goal_radius: 3.0
+      randomize_goal: true

@@ -1,0 +1,35 @@
+# Vanilla PPO baseline configuration
+
+# --- Optimizer ---
+lr: 0.0003                    # Adam learning rate
+
+# --- PPO update ---
+num_epochs: 10                # Passes over each rollout
+clip_eps: 0.2                 # Surrogate objective clipping epsilon
+vf_coef: 0.5                  # Value function loss weight
+entropy_coef: 0.01            # Entropy bonus weight
+max_grad_norm: 0.5            # Gradient clipping
+
+# --- Data collection ---
+rollout_steps: 2048           # Transitions per rollout
+batch_size: 64                # Minibatch size for PPO update
+total_timesteps: 2000000      # Total training environment steps
+
+# --- Returns ---
+gamma: 0.99                   # Discount factor
+gae_lambda: 0.95              # GAE lambda
+normalize_advantages: true
+
+# --- Policy architecture ---
+hidden_dim: 256
+num_layers: 2
+
+# --- Evaluation & checkpointing ---
+eval_interval: 10000          # Steps between evaluations
+eval_episodes: 10
+save_interval: 50000
+
+# --- Misc ---
+seed: 42
+device: "cpu"
+use_wandb: false

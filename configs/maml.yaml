@@ -1,0 +1,37 @@
+# MAML / MetaPPO meta-training configuration
+
+# --- Outer loop ---
+meta_lr: 0.001                # Adam learning rate for meta-optimizer
+num_meta_iterations: 1000     # Total outer-loop iterations
+meta_batch_size: 20           # Number of tasks per outer update
+
+# --- Inner loop ---
+inner_lr: 0.1                 # SGD step size for inner adaptation
+num_inner_steps: 5            # Gradient steps per inner loop
+
+# --- Rollout ---
+rollout_steps: 200            # Environment steps per rollout (support or query)
+gamma: 0.99                   # Discount factor
+gae_lambda: 0.95              # GAE lambda smoothing
+
+# --- PPO inner objective ---
+clip_eps: 0.2                 # PPO clipping epsilon
+entropy_coef: 0.01            # Entropy bonus coefficient
+vf_coef: 0.5                  # Value function loss coefficient
+max_grad_norm: 0.5            # Gradient clipping norm
+
+# --- Policy architecture ---
+hidden_dim: 256               # Hidden layer width
+num_layers: 2                 # Number of hidden layers
+
+# --- Evaluation ---
+eval_interval: 50             # Evaluate every N meta-iterations
+save_interval: 100            # Save checkpoint every N iterations
+num_eval_tasks: 10            # Tasks sampled for eval
+num_adapt_steps: 5            # Inner-loop steps during eval adaptation
+
+# --- Misc ---
+first_order: false            # Use first-order MAML (FOMAML) approximation
+seed: 42
+device: "cpu"                 # "cuda" or "cpu"
+use_wandb: false

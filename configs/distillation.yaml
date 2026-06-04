@@ -1,0 +1,28 @@
+# Policy distillation configuration
+
+# --- Teacher ---
+teacher_checkpoint: ""        # Path to teacher MetaPolicy checkpoint (.pt)
+
+# --- Student architecture ---
+student_hidden_dim: 64        # Smaller hidden layer (vs teacher's 256)
+student_num_layers: 2
+
+# --- Distillation hyper-parameters ---
+distill_lr: 0.001             # Adam LR for student
+temperature: 3.0              # Temperature scaling for teacher distribution
+alpha: 0.5                    # Blend: alpha * KL + (1-alpha) * BC
+
+# --- Training ---
+num_distill_steps: 10000      # Total gradient steps
+rollout_steps: 2000           # Teacher rollout steps per data collection round
+batch_size: 256               # Minibatch size
+buffer_capacity: 100000       # Replay buffer capacity
+log_interval: 500             # Log every N steps
+
+# --- Evaluation ---
+eval_episodes: 20             # Episodes for compression evaluation
+
+# --- Misc ---
+seed: 42
+device: "cpu"
+use_wandb: false
